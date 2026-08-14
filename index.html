@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f2f2f2;
+        }
+
+        .container{
+            width:500px;
+            margin:50px auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+            color:#007BFF;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007BFF;
+            color:white;
+            border:none;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Student Performance Predictor</h2>
+
+<form action="/predict" method="POST">
+
+<label>Study Hours</label>
+<input type="number" step="0.1" name="study_hours" required>
+
+<label>Attendance (%)</label>
+<input type="number" step="0.1" name="attendance" required>
+
+<label>Previous Marks</label>
+<input type="number" step="0.1" name="previous_marks" required>
+
+<label>Assignments Completed</label>
+<input type="number" step="0.1" name="assignments" required>
+
+<label>Extracurricular Score</label>
+<input type="number" step="0.1" name="extracurricular" required>
+
+<button type="submit">
+Predict Performance
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
